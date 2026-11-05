@@ -23,13 +23,10 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('LEGACY_MIFARE_READER=1'),
     'vendor/lib/libaudiocloudctrl.so': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
-    ('vendor/lib/libaudioroute_ext.so'): blob_fixup()
-        .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
-    'vendor/lib/hw/audio.primary.alioth.so': blob_fixup()
-        .binary_regex_replace(
-            b'/vendor/lib/liba2dpoffload.so',
-            b'liba2dpoffload_alioth.so\x00\x00\x00\x00\x00',
-        )
+    (
+        'vendor/lib/hw/audio.primary.kona.so',
+        'vendor/lib/libaudioroute_ext.so',
+    ): blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     'vendor/lib64/camera/components/com.mi.node.watermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
