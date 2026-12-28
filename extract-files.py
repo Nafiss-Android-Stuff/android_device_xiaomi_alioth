@@ -59,6 +59,11 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('remote_handle64_invoke')
         .clear_symbol_version('remote_handle64_open')
         .clear_symbol_version('remote_register_buf_attr'),
+    'vendor/lib64/libcamxncs.so': blob_fixup()
+        .binary_regex_replace(
+            b'\x00\x10\xa0\x52\x22\x00\x80\x52\xec\x3b\x00\x94\x74\x00\x80\x52',
+            b'\x00\x10\xa0\x52\x22\x00\x80\x52\x1f\x20\x03\xd5\x74\x00\x80\x52',
+        ),
     'vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so': blob_fixup()
         .binary_regex_replace(b'\x9A\x0A\x00\x94', b'\x1F\x20\x03\xD5'),
 }  # fmt: skip
